@@ -13,6 +13,16 @@ This project demonstrates an intelligent query system that:
 
 **Domain**: Travel/Flight Booking System
 
+## 📸 Demo Screenshots
+
+### System Initialization
+![System Loading](screenshots/screenshot1.png)
+*Model loading and template encoding process*
+
+### Query Processing & Results
+![Query Results](screenshots/screenshot2.png)
+*Natural language query being processed and flight results displayed*
+
 ## 🎯 Key Features
 
 - **Semantic Understanding**: Uses `sentence-transformers/all-mpnet-base-v2` model to understand query intent regardless of exact wording
@@ -38,6 +48,11 @@ NLP2SQL/
 ├── travel_demo.db              # SQLite database with flight data
 ├── templates_config.json       # Predefined query templates and domain values
 ├── nlp_to_sql_demo.py         # Main application script
+├── requirements.txt            # Python dependencies
+├── .gitignore                 # Git ignore patterns
+├── screenshots/               # Demo screenshots
+│   ├── screenshot1.png
+│   └── screenshot2.png
 └── README.md                  # Project documentation
 ```
 
@@ -57,7 +72,7 @@ cd NLP2SQL
 
 2. **Install required packages**
 ```bash
-pip install sentence-transformers pandas
+pip install -r requirements.txt
 ```
 
 This will install:
