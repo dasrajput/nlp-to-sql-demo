@@ -1,0 +1,108 @@
+{
+  "templates": [
+    {
+      "id": 1,
+      "template": "Show me [AIRLINE] flights on [DATE] at [TIME] to [DESTINATION] from [SOURCE]",
+      "description": "Search flights with all parameters",
+      "sql_template": "SELECT * FROM flights WHERE airline='{airline}' AND flight_date='{date}' AND departure_time LIKE '{time}%' AND source='{source}' AND destination='{destination}'",
+      "placeholders": [
+        "AIRLINE",
+        "DATE",
+        "TIME",
+        "SOURCE",
+        "DESTINATION"
+      ]
+    },
+    {
+      "id": 2,
+      "template": "Show flights from [SOURCE] to [DESTINATION] on [DATE]",
+      "description": "Search flights by route and date",
+      "sql_template": "SELECT * FROM flights WHERE source='{source}' AND destination='{destination}' AND flight_date='{date}' ORDER BY price",
+      "placeholders": [
+        "SOURCE",
+        "DESTINATION",
+        "DATE"
+      ]
+    },
+    {
+      "id": 3,
+      "template": "Show me cheapest flights to [DESTINATION] from [SOURCE]",
+      "description": "Find cheapest flights on a route",
+      "sql_template": "SELECT * FROM flights WHERE source='{source}' AND destination='{destination}' ORDER BY price LIMIT 5",
+      "placeholders": [
+        "SOURCE",
+        "DESTINATION"
+      ]
+    },
+    {
+      "id": 4,
+      "template": "Show all [AIRLINE] flights from [SOURCE]",
+      "description": "Search by airline and source",
+      "sql_template": "SELECT * FROM flights WHERE airline='{airline}' AND source='{source}' ORDER BY flight_date, departure_time",
+      "placeholders": [
+        "AIRLINE",
+        "SOURCE"
+      ]
+    },
+    {
+      "id": 5,
+      "template": "Show flights under [AMOUNT] rupees to [DESTINATION]",
+      "description": "Search by price and destination",
+      "sql_template": "SELECT * FROM flights WHERE destination='{destination}' AND price <= {amount} ORDER BY price",
+      "placeholders": [
+        "AMOUNT",
+        "DESTINATION"
+      ]
+    }
+  ],
+  "domain_values": {
+    "airlines": [
+      "Indigo",
+      "Air India",
+      "SpiceJet",
+      "Vistara"
+    ],
+    "cities": [
+      "Mumbai",
+      "Delhi",
+      "Bangalore",
+      "Hyderabad",
+      "Chennai",
+      "Kolkata"
+    ],
+    "synonyms": {
+      "airlines": {
+        "indigo": "Indigo",
+        "6e": "Indigo",
+        "air india": "Air India",
+        "ai": "Air India",
+        "spicejet": "SpiceJet",
+        "sg": "SpiceJet",
+        "vistara": "Vistara",
+        "uk": "Vistara"
+      },
+      "cities": {
+        "bombay": "Mumbai",
+        "mumbai": "Mumbai",
+        "delhi": "Delhi",
+        "new delhi": "Delhi",
+        "bengaluru": "Bangalore",
+        "bangalore": "Bangalore",
+        "hyderabad": "Hyderabad",
+        "chennai": "Chennai",
+        "madras": "Chennai",
+        "kolkata": "Kolkata",
+        "calcutta": "Kolkata"
+      },
+      "action_words": [
+        "show",
+        "get",
+        "find",
+        "search",
+        "display",
+        "list",
+        "give"
+      ]
+    }
+  }
+}
