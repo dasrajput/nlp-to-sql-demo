@@ -13,13 +13,13 @@ import pandas as pd
 class NLPtoSQLDemo:
     def __init__(self, db_path='travel_demo.db', config_path='templates_config.json'):
         """Initialize the demo with database and configuration"""
-        print("🚀 Initializing NLP to SQL Demo...")
+        print("Initializing NLP to SQL Demo...")
         print("="*80)
 
         # Load sentence transformer model
-        print("📥 Loading sentence-transformers model (all-mpnet-base-v2)...")
+        print("Loading sentence-transformers model (all-mpnet-base-v2)...")
         self.model = SentenceTransformer('sentence-transformers/all-mpnet-base-v2')
-        print("✅ Model loaded successfully!\n")
+        print("Model loaded successfully!\n")
 
         # Load templates configuration
         with open(config_path, 'r') as f:
@@ -30,15 +30,15 @@ class NLPtoSQLDemo:
         self.template_texts = [t['template'] for t in self.templates]
 
         # Encode all templates once (this is the key optimization!)
-        print("🔄 Encoding predefined templates...")
+        print("Encoding predefined templates...")
         self.template_embeddings = self.model.encode(self.template_texts, convert_to_tensor=True)
-        print(f"✅ Encoded {len(self.template_texts)} templates\n")
+        print(f"Encoded {len(self.template_texts)} templates\n")
 
         # Database connection
         self.db_path = db_path
 
         print("="*80)
-        print("✅ System ready! You can now enter natural language queries.\n")
+        print("System ready! You can now enter natural language queries.\n")
 
     def find_best_template(self, user_query):
         """Find the best matching template for user query"""
@@ -163,7 +163,7 @@ class NLPtoSQLDemo:
         # Step 1: Find best matching template
         print("Step 1: Finding best matching template...")
         best_template, score, all_scores = self.find_best_template(user_query)
-        print(f"✅ Best Match: Template #{best_template['id']}")
+        print(f"Best Match: Template #{best_template['id']}")
         print(f"   Template: {best_template['template']}")
         print(f"   Similarity Score: {score:.4f} ({score*100:.2f}%)\n")
 
@@ -194,14 +194,14 @@ class NLPtoSQLDemo:
         results, columns = self.execute_query(sql)
 
         if results is None:
-            print(f"   ❌ Error: {columns}")
+            print(f"   Error: {columns}")
             return
 
         if len(results) == 0:
-            print("   ⚠️  No flights found matching your criteria")
+            print("  No flights found matching your criteria")
             return
 
-        print(f"   ✅ Found {len(results)} flight(s)\n")
+        print(f"  Found {len(results)} flight(s)\n")
 
         # Display results
         print("="*80)
@@ -253,7 +253,7 @@ if __name__ == "__main__":
         user_input = input("Your query: ").strip()
 
         if user_input.lower() in ['quit', 'exit', 'q']:
-            print("\n👋 Thank you for using NLP to SQL Demo!")
+            print("\nThank you for using NLP to SQL Demo!")
             break
 
         if not user_input:
